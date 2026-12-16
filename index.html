@@ -171,19 +171,19 @@
 
       <!-- 송금 실행 버튼 영역 -->
       <div class="btn-group">
-        <button class="btn btn-toss" onclick="payViaToss()">
+        <button class="btn btn-toss" id="payTossButton">
           토스로 송금하기
         </button>
-        <button class="btn btn-kakao" onclick="payViaKakao()">
+        <button class="btn btn-kakao" id="payKakaoButton">
           카카오페이로 송금하기 (계좌 복사)
         </button>
-        <button class="btn btn-copy" onclick="copyAccountOnly()">
+        <button class="btn btn-copy" id="copyAccountButton">
           계좌번호만 복사하기
         </button>
       </div>
           <div class="external-box" id="externalBox">
         카카오톡 안에서 앱이 열리지 않으면 아래 버튼으로 크롬에서 다시 열어주세요.<br />
-        <button type="button" onclick="openExternal({})">크롬(외부 브라우저)으로 열기</button>
+        <button type="button" id="openExternalButton">크롬(외부 브라우저)으로 열기</button>
       </div>
     </div>
 
@@ -411,6 +411,10 @@ function restoreChoice(){
  showToast((WANT_PAY==='kakao'?'카카오페이':'토스')+' 버튼을 한 번 더 눌러주세요.');
 }
 
+document.getElementById('payTossButton').addEventListener('click',payViaToss);
+document.getElementById('payKakaoButton').addEventListener('click',payViaKakao);
+document.getElementById('copyAccountButton').addEventListener('click',copyAccountOnly);
+document.getElementById('openExternalButton').addEventListener('click',()=>openExternal({}));
 refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
     </script>
   </body>
